@@ -1,0 +1,45 @@
+{
+  "id": "farsifix",
+  "name": "Farsi Fixer",
+  "version": "0.1.0",
+  "author": "Loopy \u003cloopy@local\u003e",
+  "description": "Farsi Fixer is a Ryoku shell plugin.",
+  "license": "MIT",
+  "official": false,
+  "hosts": [
+    "topbarGlyph"
+  ],
+  "entryPoints": {
+    "main": "service/Main.qml",
+    "content": "content/Widget.qml",
+    "panel": "content/Panel.qml"
+  },
+  "panel": {
+    "width": 320
+  },
+  "files": [],
+  "capabilities": {
+    "densities": [
+      "glyph",
+      "compact"
+    ]
+  },
+  "defaults": {
+    "host": "topbarGlyph",
+    "label": "Farsi Fixer"
+  },
+  "dependencies": {
+    "commands": []
+  },
+  "metadata": {
+    "settings": [
+      {
+        "key": "showCount",
+        "type": "toggle",
+        "label": "Show the tick count",
+        "group": "Farsi Fixer",
+        "default": true
+      }
+    ]
+  }
+}
