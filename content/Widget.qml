@@ -1,12 +1,8 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import Ryoku.PluginKit
 import Ryoku.PluginKit.Singletons
 
-// content/Widget.qml is the one view every host mounts (on the bar, this is the
-// glyph). It reads live state from the service through pluginApi.mainInstance.
-// The sidebar host sets open, reveal, tabActive, width, s and pluginApi; other
-// hosts set active, density and widthBudget as well. Read host values, never
-// assign them.
 Item {
     id: root
 
@@ -22,7 +18,8 @@ Item {
     signal requestClose()
 
     readonly property var service: pluginApi ? pluginApi.mainInstance : null
-    readonly property int count: service ? service.count : 0
+    readonly property string layout: service ? service.layout : "EN"
+    readonly property bool isFarsi: layout === "FA"
 
     implicitWidth: row.implicitWidth
     implicitHeight: Math.max(row.implicitHeight, 18 * root.s)
@@ -30,25 +27,24 @@ Item {
     Row {
         id: row
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 6 * root.s
+        spacing: 5 * root.s
 
-        // The plugin's mark. Tint it with the themed accent so it follows the
-        // active palette (Theme resolves colour from the system scheme).
-        Text {
+        GlyphIcon {
             anchors.verticalCenter: parent.verticalCenter
-            text: "\u25C6"
-            color: (root.active || root.open) ? Theme.accent : Theme.dim
-            font.family: Theme.mono
-            font.pixelSize: 13 * root.s
+            width: 13 * root.s
+            height: 13 * root.s
+            name: "text"
+            stroke: 1.8
+            color: (root.isFarsi || root.active || root.open) ? Theme.accent : Theme.iconDim
         }
 
-        // The label beside the mark, elided to the width the host allows.
         Text {
             anchors.verticalCenter: parent.verticalCenter
-            text: root.count
-            color: Theme.bright
-            font.family: Theme.font
-            font.pixelSize: 13 * root.s
+            text: root.layout
+            color: root.isFarsi ? Theme.accent : Theme.bright
+            font.family: Theme.mono
+            font.pixelSize: 12 * root.s
+            font.weight: Font.DemiBold
             elide: Text.ElideRight
             width: root.widthBudget > 0 ? Math.min(implicitWidth, root.widthBudget) : implicitWidth
         }
@@ -56,6 +52,7 @@ Item {
 
     MouseArea {
         anchors.fill: parent
+        cursorShape: Qt.PointingHandCursor
         onClicked: {
             if (!root.pluginApi)
                 return;

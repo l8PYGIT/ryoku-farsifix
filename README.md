@@ -1,55 +1,40 @@
 # Farsi Fixer
 
-A Ryoku shell plugin (`farsifix`) scaffolded for the `topbarGlyph` host. The working
-demo is a counter that ticks once a second; edit it into your own plugin.
+A self-contained Ryoku shell plugin (`farsifix`) for the `topbarGlyph` host built for
+bilingual English (`us`) and Persian Windows (`ir(winkeys)`) workflows on Hyprland.
 
-## What it does
+## Features
 
-- **Service** (`service/Main.qml`): the logic, no UI. Holds the live state the
-  view reads through `pluginApi.mainInstance`.
-- **Widget** (`content/Widget.qml`): the one view every host mounts.
-- **Panel** (`content/Panel.qml`): present only in a `--bar` scaffold; the bar
-  opens it beneath the glyph.
+- **Bar indicator** (`content/Widget.qml`): displays the active keyboard layout (`EN` / `FA`, accent-tinted when Persian is active).
+- **Fixer & Input tab** (`content/Panel.qml`):
+  - One-click switch between `EN` and `FA`.
+  - Auto-detecting wrong-layout text converter (`sghl jhd\` ⇄ `سلام تایپ`, `اثممخ` ⇄ `hello`) for clipboard or selected text, automatically switching the keyboard layout to match.
+- **Defaults & Apps tab** (`content/Panel.qml` + `bin/farsifix-daemon`):
+  - Set the global default layout (`EN` / `FA`) for newly opened windows.
+  - Per-app keyboard layout rules (`Init` for initial launch layout with per-window memory, or `Lock` to always force a layout on focus — pre-configured for common terminals on `EN` + `Lock`).
+  - Quick-pick chips for currently running window classes.
+  - Toggleable manual layout-switch alert.
 
-Ryoku ships four hosts: `topbarGlyph`, `desktopWidget`, `framePopout`, and
-`sidebarCard`. A sidebar card still uses `content/Widget.qml` plus
-`service/Main.qml`; it does not have a separate sidebar entry point. Its root
-`Item` exposes `s`, `open`, `reveal`, `tabActive`, `pluginApi`, and
-`requestClose()`. Ryoku owns its `width`, and the item reports only its
-`implicitHeight`.
+## Optional Keybind
+
+To fix highlighted/copied wrong-layout text in place with a single shortcut, add this
+command to **Ryoku Hub > Keybinds** (or `~/.config/hypr/user.lua`):
+
+```lua
+hl.bind("SUPER + SHIFT + K", hl.dsp.exec_cmd("~/.local/share/ryoku/plugins/farsifix/bin/farsifix fix --primary --paste"))
+```
 
 ## What it reads and writes
 
-The demo reads nothing off the machine and writes nothing. When you add real
-behaviour, keep to the rules in `AGENTS.md`: read settings through
-`pluginApi.pluginSettings` behind a default, write them only through
-`pluginApi.saveSetting(key, value)`, and write files only under
-`pluginApi.stateDir`. Every external command belongs in `bin/` or in
-`dependencies.commands`; every host you contact belongs in
-`capabilities.network`; a privileged action runs only through `pkexec` listed in
-`capabilities.privileged`.
+- Reads Hyprland devices, active window, and window list (`hyprctl devices -j`, `hyprctl activewindow -j`, `hyprctl clients -j`), plus Hyprland's event socket (`$XDG_RUNTIME_DIR/hypr/*/.socket2.sock`).
+- Reads and writes Wayland clipboard/primary selection (`wl-paste`, `wl-copy`) and simulates paste (`wtype`) only when triggered via `--paste` outside locked-EN apps.
+- Sends desktop notifications via `notify-send` and optional layout switch alerts via `hyprctl notify`.
+- Persists plugin state only under `$XDG_STATE_HOME/ryoku/plugins/farsifix/config.json` and a single-instance lock under `$XDG_RUNTIME_DIR/farsifix-auto-layout.lock`.
 
-## Settings
+## Dependencies
 
-| key       | type   | default | description         |
-| --------- | ------ | ------- | ------------------- |
-| showCount | toggle | true    | Show the tick count |
-
-## Preview
-
-Capture a real screenshot of the widget and save it as
-`assets/preview-widget.png`, then list it under `files` in `manifest.json`. The
-store shows it in the catalogue.
-
-## Build, check, install
-
-```
-ryoku plugin validate .
-ryoku plugin add . --yes
-```
-
-Enable and place it under **Ryoku Settings > Add-ons**. A bar plugin can instead
-use `ryoku plugin add . --bar --yes` to enable it on the current bar immediately.
+Declared in `manifest.json` under `dependencies.commands`:
+`python3`, `hyprctl`, `wl-paste`, `wl-copy`, `wtype`, `notify-send`.
 
 ## Author
 

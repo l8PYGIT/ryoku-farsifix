@@ -1,9 +1,9 @@
 {
   "id": "farsifix",
   "name": "Farsi Fixer",
-  "version": "0.1.0",
-  "author": "Loopy \u003cloopy@local\u003e",
-  "description": "Farsi Fixer is a Ryoku shell plugin.",
+  "version": "0.2.0",
+  "author": "Loopy <loopy@local>",
+  "description": "Live EN/FA layout badge, wrong-layout text fixer, default language and per-app rules GUI.",
   "license": "MIT",
   "official": false,
   "hosts": [
@@ -15,9 +15,13 @@
     "panel": "content/Panel.qml"
   },
   "panel": {
-    "width": 320
+    "width": 390
   },
-  "files": [],
+  "files": [
+    "bin/farsifix",
+    "bin/farsifix-daemon",
+    "assets/preview-widget.png"
+  ],
   "capabilities": {
     "densities": [
       "glyph",
@@ -29,14 +33,30 @@
     "label": "Farsi Fixer"
   },
   "dependencies": {
-    "commands": []
+    "commands": [
+      "python3",
+      "hyprctl",
+      "wl-paste",
+      "wl-copy",
+      "wtype",
+      "notify-send"
+    ]
   },
   "metadata": {
     "settings": [
       {
-        "key": "showCount",
+        "key": "pollMs",
+        "type": "int",
+        "label": "Refresh interval (ms)",
+        "group": "Farsi Fixer",
+        "default": 1000,
+        "min": 400,
+        "max": 5000
+      },
+      {
+        "key": "layoutAlert",
         "type": "toggle",
-        "label": "Show the tick count",
+        "label": "Show alert on layout switch",
         "group": "Farsi Fixer",
         "default": true
       }
