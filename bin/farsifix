@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Farsi Fixer & Auto-Layout manager for Ryoku."""
 
+import fcntl
 import json
 import os
 import subprocess
@@ -57,6 +58,14 @@ def config_path() -> str:
 
 def legacy_alert_path() -> str:
     return os.path.join(state_dir(), "alert")
+
+
+def windows_path() -> str:
+    return os.path.join(state_dir(), "windows.json")
+
+
+def windows_lock_path() -> str:
+    return os.path.join(state_dir(), "windows.lock")
 
 
 def load_config() -> dict:
@@ -177,12 +186,62 @@ def detect_and_convert(text: str) -> tuple[str, str, int]:
     return text, "", -1
 
 
-def active_window_class() -> str:
+def active_window_info() -> tuple[str, str]:
     try:
         out = subprocess.check_output(["hyprctl", "activewindow", "-j"], text=True, timeout=1.5)
-        return str(json.loads(out).get("class", "")).strip().lower()
+        data = json.loads(out)
+        addr = str(data.get("address", "")).removeprefix("0x")
+        cls = str(data.get("class", "")).strip().lower()
+        if addr:
+            return addr, cls
     except Exception:
-        return ""
+        pass
+    try:
+        with open(windows_path(), "r", encoding="utf-8") as f:
+            last_addr = str(json.load(f).get("last_addr", "")).strip().removeprefix("0x")
+        if last_addr:
+            out = subprocess.check_output(["hyprctl", "clients", "-j"], text=True, timeout=1.5)
+            for c in json.loads(out):
+                if str(c.get("address", "")).removeprefix("0x") == last_addr:
+                    return last_addr, str(c.get("class", "")).strip().lower()
+    except Exception:
+        pass
+    return "", ""
+
+
+def is_locked_class(cls: str, cfg: dict) -> bool:
+    return bool(cls) and any(r["class"] == cls and r["mode"] == "lock" for r in cfg.get("rules", []))
+
+
+def remember_window_layout(addr: str, cls: str, cfg: dict, idx: int) -> None:
+    if not addr or is_locked_class(cls, cfg):
+        return
+    os.makedirs(state_dir(), exist_ok=True)
+    p = windows_path()
+    try:
+        with open(windows_lock_path(), "w") as lf:
+            fcntl.flock(lf, fcntl.LOCK_EX)
+            try:
+                with open(p, "r", encoding="utf-8") as f:
+                    d = json.load(f)
+                last_addr = str(d.get("last_addr", "")).strip().removeprefix("0x")
+                wins = {
+                    str(k).strip().removeprefix("0x"): (1 if int(v) == 1 else 0)
+                    for k, v in d.get("windows", {}).items()
+                    if str(k).strip()
+                }
+            except Exception:
+                last_addr, wins = "", {}
+            wins[addr] = 1 if idx == 1 else 0
+            if not last_addr:
+                last_addr = addr
+            tmp = p + ".tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump({"last_addr": last_addr, "windows": wins}, f, indent=2)
+                f.write("\n")
+            os.replace(tmp, p)
+    except Exception:
+        pass
 
 
 def notify(title: str, body: str) -> None:
@@ -228,6 +287,9 @@ def cmd_toggle(target: str = "") -> int:
         nxt = 1
     else:
         nxt = 0 if info["layout"] == "FA" else 1
+    addr, cls = active_window_info()
+    cfg = load_config()
+    remember_window_layout(addr, cls, cfg, nxt)
     set_layout(nxt)
     return cmd_panel_status()
 
@@ -275,8 +337,9 @@ def cmd_del_rule(cls: str) -> int:
 
 
 def cmd_fix(paste_back: bool = False, use_primary: bool = False) -> int:
-    cls = active_window_class()
+    addr, cls = active_window_info()
     cfg = load_config()
+    locked_rule = is_locked_class(cls, cfg)
     locked_en = any(r["class"] == cls and r["mode"] == "lock" and r["layout"] == "en" for r in cfg["rules"])
     src = ""
     if paste_back and not locked_en:
@@ -301,10 +364,14 @@ def cmd_fix(paste_back: bool = False, use_primary: bool = False) -> int:
         time.sleep(0.12)
         subprocess.run(["wtype", "-M", "ctrl", "-k", "v", "-m", "ctrl"], timeout=2)
         time.sleep(0.08)
-        set_layout(target_idx)
+        remember_window_layout(addr, cls, cfg, target_idx)
+        if not locked_rule:
+            set_layout(target_idx)
         notify(f"اصلاح شد · زبان: {lang_label}", converted[:100])
     else:
-        set_layout(target_idx)
+        remember_window_layout(addr, cls, cfg, target_idx)
+        if not locked_rule:
+            set_layout(target_idx)
         notify(f"تبدیل و کپی شد · زبان: {lang_label}", converted[:100])
     print(json.dumps(build_state(include_clip=True, include_apps=True), ensure_ascii=False))
     return 0
