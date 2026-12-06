@@ -3,6 +3,8 @@
 A self-contained Ryoku shell plugin (`farsifix`) for the `topbarGlyph` host built for
 bilingual English (`us`) and Persian Windows (`ir(winkeys)`) workflows on Hyprland.
 
+![Farsi Fixer Preview](assets/preview-widget.png)
+
 ## Features
 
 - **Bar indicator** (`content/Widget.qml`): displays the active keyboard layout (`EN` / `FA`, accent-tinted when Persian is active).
