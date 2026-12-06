@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "id": "farsifix",
+  "category": "plugins",
+  "version": "0.2.0",
+  "destination": "ryoku/plugins/farsifix",
+  "files": [
+    {
+      "source": ".gitignore",
+      "destination": ".gitignore",
+      "sha256": "379dfa9273952c08fa44042de676ed4addc26a7c4d4c90235d6ff2c73dffb810",
+      "mode": "0644",
+      "size": 22,
+      "install": true
+    },
+    {
+      "source": "AGENTS.md",
+      "destination": "AGENTS.md",
+      "sha256": "7da4f26f59749aef0fad1ceeddac20d11b3b4312d51195cce742177763ef2c55",
+      "mode": "0644",
+      "size": 4627,
+      "install": true
+    },
+    {
+      "source": "CLAUDE.md",
+      "destination": "CLAUDE.md",
+      "sha256": "09ffb8ebdb8adf50bf4bde26dfe2109b4af3a4a8cc3f30cc536be42bb912c033",
+      "mode": "0644",
+      "size": 152,
+      "install": true
+    },
+    {
+      "source": "LICENSE",
+      "destination": "LICENSE",
+      "sha256": "10750233149bedc47a80e0a823c2c4bce5f05ec7e986ea80cc5630d72ef9f518",
+      "mode": "0644",
+      "size": 1062,
+      "install": false
+    },
+    {
+      "source": "README.md",
+      "destination": "README.md",
+      "sha256": "9e353456e14a0997153c180fa4b0d78381c6206965d7b2119cbecda231f50225",
+      "mode": "0644",
+      "size": 2276,
+      "install": false
+    },
+    {
+      "source": "assets/preview-widget.png",
+      "destination": "assets/preview-widget.png",
+      "sha256": "79f17404463210b709f544ceb52924bf93c69ccc77dad23ea9a3a038fc5fe357",
+      "mode": "0644",
+      "size": 1002,
+      "install": false
+    },
+    {
+      "source": "bin/farsifix",
+      "destination": "bin/farsifix",
+      "sha256": "8a2a44ab35fcb301929e140206b5d395f10c16546a6d0b654a8db47e01605e6b",
+      "mode": "0755",
+      "size": 11146,
+      "install": true
+    },
+    {
+      "source": "bin/farsifix-daemon",
+      "destination": "bin/farsifix-daemon",
+      "sha256": "e4fa578d440e6d0aa335be389119c4aa771e277cdad591b1a8994d0d07e3da9c",
+      "mode": "0755",
+      "size": 8575,
+      "install": true
+    },
+    {
+      "source": "content/Panel.qml",
+      "destination": "content/Panel.qml",
+      "sha256": "4c77a96d9c1f6e2fdc6ccc1f800e2eae42fbae5ad27c751fa35593f244d54034",
+      "mode": "0644",
+      "size": 37688,
+      "install": true
+    },
+    {
+      "source": "content/Widget.qml",
+      "destination": "content/Widget.qml",
+      "sha256": "7448f4b168449b09df7f64bfb0d15d2e98ef84ad8111c8ef453180cb12480a9d",
+      "mode": "0644",
+      "size": 1899,
+      "install": true
+    },
+    {
+      "source": "manifest.json",
+      "destination": "manifest.json",
+      "sha256": "65f78c0fd08c28d534543e2862fa59f3e7f0494364d369384408929d3d5dcfa9",
+      "mode": "0644",
+      "size": 1284,
+      "install": true
+    },
+    {
+      "source": "service/Main.qml",
+      "destination": "service/Main.qml",
+      "sha256": "c399152bc54f1a4eb916fec41a42ebbd4ae93bdbaa77b123d684614f3ee4ac34",
+      "mode": "0644",
+      "size": 4661,
+      "install": true
+    }
+  ]
+}

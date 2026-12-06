@@ -1,0 +1,27 @@
+{
+  "id": "farsifix",
+  "name": "Farsi Fixer",
+  "version": "0.2.0",
+  "path": "plugins/farsifix",
+  "author": "Loopy <loopy@local>",
+  "summary": "Live EN/FA layout badge, wrong-layout text fixer, default language and per-app rules GUI.",
+  "description": "Live EN/FA layout badge, wrong-layout text fixer, default language and per-app rules GUI.",
+  "tags": [
+    "bar-widget"
+  ],
+  "accent": "#8f8378",
+  "surface": "#101010",
+  "preview": "assets/preview-widget.png",
+  "screenshots": [
+    "assets/preview-widget.png"
+  ],
+  "manifest": "product-manifest.json",
+  "manifestSha256": "b29ed206f0ce69a8182c221d9558c372291e0f354eaa5cad1cd5c1a708a3f47f",
+  "official": false,
+  "tagline": "Live EN/FA layout badge, wrong-layout text fixer, default language and per-app rules GUI.",
+  "icon": "",
+  "hosts": [
+    "topbarGlyph"
+  ],
+  "lastUpdated": "2026-12-06"
+}

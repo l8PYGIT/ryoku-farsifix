@@ -38,4 +38,4 @@ Declared in `manifest.json` under `dependencies.commands`:
 
 ## Author
 
-Loopy <loopy@local>: this plugin is community-made (`official` is false).
+l8PY <304065210+l8PYGIT@users.noreply.github.com>: this plugin is community-made (`official` is false).
