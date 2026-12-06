@@ -296,13 +296,15 @@ def cmd_fix(paste_back: bool = False, use_primary: bool = False) -> int:
         notify("نیازی به تبدیل نبود", src[:80])
         return 0
     write_clip(converted)
-    set_layout(target_idx)
     lang_label = "فارسی (FA)" if target_idx == 1 else "انگلیسی (EN)"
     if paste_back and not locked_en:
-        time.sleep(0.18)
+        time.sleep(0.12)
         subprocess.run(["wtype", "-M", "ctrl", "-k", "v", "-m", "ctrl"], timeout=2)
+        time.sleep(0.08)
+        set_layout(target_idx)
         notify(f"اصلاح شد · زبان: {lang_label}", converted[:100])
     else:
+        set_layout(target_idx)
         notify(f"تبدیل و کپی شد · زبان: {lang_label}", converted[:100])
     print(json.dumps(build_state(include_clip=True, include_apps=True), ensure_ascii=False))
     return 0

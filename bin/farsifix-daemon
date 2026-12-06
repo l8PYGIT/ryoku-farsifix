@@ -213,7 +213,10 @@ def main() -> int:
 
                         elif event == "activelayout":
                             parts = payload.rsplit(",", 1)
+                            kbd_name = parts[0].strip().lower() if len(parts) == 2 else ""
                             layout_name = parts[1].strip().lower() if len(parts) == 2 else ""
+                            if "virtual-keyboard" in kbd_name or "wtype" in kbd_name or layout_name in ("", "none"):
+                                continue
                             if "english" in layout_name:
                                 idx = 0
                             elif "persian" in layout_name or "iran" in layout_name:
